@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Арсенал Виви — техники</title>
+<style>
+:root{--ink:#25415a;--navy:#164b72;--navy2:#247ca6;--blue:#48a9d6;--blue-light:#dff5ff;--sky:#effaff;--gold:#d8b45f;--gold-light:#f5dfa0;--paper:#fbfeff;--paper-deep:#e5f5fb;--muted:#71899a;--line:#cce8f3;--shadow:0 12px 30px rgba(26,104,145,.11)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 8% 8%,#d7f3ff 0,transparent 27%),radial-gradient(circle at 92% 38%,#e4f7ff 0,transparent 30%),linear-gradient(135deg,#e9f8ff,#f8fdff)}
+[hidden]{display:none!important}
+header{position:relative;overflow:hidden;max-width:none;margin:0;padding:48px 22px 39px;color:#fff;background:radial-gradient(ellipse at 82% 18%,rgba(255,255,255,.25),transparent 33%),radial-gradient(ellipse at 15% 100%,rgba(83,190,231,.28),transparent 42%),linear-gradient(125deg,#123d61,#176b96 58%,#3b9bc2);border-bottom:5px solid var(--gold)}
+header:after{content:'☀';position:absolute;right:max(7%,calc((100vw - 940px)/2));top:2px;color:rgba(255,235,166,.28);font-size:140px;line-height:1;pointer-events:none}
+header:before{content:'🌊  ✦  🦚';position:absolute;right:22px;bottom:13px;color:#d9f5ff;font:22px system-ui,sans-serif;letter-spacing:9px;opacity:.8;transform:rotate(-5deg);pointer-events:none}
+header h1{position:relative;z-index:1;max-width:900px;margin:0 auto 8px;font-size:clamp(34px,6vw,52px);font-weight:500;letter-spacing:.035em;text-shadow:0 3px 14px #0003}
+.subtitle{position:relative;z-index:1;max-width:900px;margin:0 auto;color:#dff5ff;font:14px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.025em}
+.sticker-strip{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;max-width:900px;margin:20px auto 0}
+.sticker{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid rgba(218,244,255,.55);border-radius:999px;background:rgba(226,247,255,.16);color:#f1fbff;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 3px 10px #073b5b22;backdrop-filter:blur(5px)}
+.sticker-crown{transform:rotate(-2deg)}.sticker-duck{transform:rotate(1.5deg);background:rgba(255,236,169,.18)}.sticker-peacock{transform:rotate(-1deg)}
+main{max-width:940px;margin:0 auto;padding:26px 17px 52px}
+.controls{position:sticky;top:8px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:13px;align-items:end;padding:15px;background:rgba(248,253,255,.94);border:1px solid rgba(174,222,240,.95);border-radius:16px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.controls:before{content:'КАТАЛОГ ТЕХНИК';grid-column:1/-1;color:#2786b1;font:700 10px/1.2 system-ui,sans-serif;letter-spacing:.2em}
+.controls input,.controls select{display:block;width:100%;min-width:0;height:47px;padding:0 14px;color:var(--ink);background:#fff;border:1px solid #c5e3ef;border-radius:10px;font:14px system-ui,sans-serif;outline:none;transition:border-color .18s,box-shadow .18s}
+.controls input:focus,.controls select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(72,169,214,.18)}
+.controls input::placeholder{color:#9aa2ac}
+.count{grid-column:1/-1;margin-top:-3px;color:var(--muted);font:12px system-ui,sans-serif;text-align:right}
+.rank{display:flex;align-items:center;gap:13px;margin:32px 0 13px;padding:0 0 11px;color:#16577f;background:transparent;border:0;border-bottom:1px solid #a9d9eb;border-radius:0;font-size:23px;font-weight:500;letter-spacing:.015em}
+.rank:before{content:attr(data-rank);display:grid;place-items:center;flex:0 0 43px;height:43px;color:#fff3c8;background:linear-gradient(145deg,#237eaa,#16496e);border:2px solid var(--gold);border-radius:50%;font:bold 18px Georgia,serif;box-shadow:0 3px 9px #17283d24}
+.technique{position:relative;margin:11px 0;padding:19px 21px 17px;background:linear-gradient(145deg,#ffffff,#f0faff);color:var(--ink);border:1px solid var(--line);border-radius:13px;box-shadow:0 5px 16px rgba(22,37,56,.055);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.technique:after{content:"✦";position:absolute;top:10px;right:13px;color:#91d3eb;font-size:15px;opacity:.7;pointer-events:none}.technique:hover{transform:translateY(-2px);border-color:#79c5e3;box-shadow:0 10px 24px rgba(22,105,145,.14)}
+.technique h3{margin:0 0 10px;color:#15577d;font-size:18px;line-height:1.4;font-weight:700}
+.technique h3:before{content:'';display:inline-block;width:4px;height:18px;margin-right:11px;vertical-align:-3px;background:linear-gradient(var(--blue),#9cdef4);border-radius:4px}
+.technique p{margin:8px 0;line-height:1.65;font-size:15px}
+.req{margin-top:13px!important;padding:10px 12px;background:#e5f6fc;border-left:3px solid #53afd2;border-radius:0 8px 8px 0;color:#586474;font:13px/1.55 system-ui,sans-serif}
+.req b{color:#16577f}
+.cost{display:inline-block;margin:10px 12px 0 0!important;padding:7px 10px;color:#416c82;background:#eaf8fd;border:1px dashed #9ed5e9;border-radius:7px;font:12px/1.5 system-ui,sans-serif}
+.empty{padding:28px;text-align:center;color:#52788d;background:var(--paper);border:1px dashed #91cde2;border-radius:12px;font:14px system-ui,sans-serif}
+@media(max-width:620px){header{padding:34px 18px 29px}header:before{right:12px;bottom:8px;font-size:16px;letter-spacing:4px}.sticker-strip{gap:6px;margin-top:16px}.sticker{font-size:10px;padding:6px 9px}header:after{right:12px;top:10px;font-size:85px}main{padding:18px 12px 38px}.controls{top:5px;grid-template-columns:1fr;padding:12px;gap:10px}.controls:before{grid-column:1}.count{grid-column:1;margin-top:0}.rank{margin-top:26px;font-size:21px}.technique{padding:16px 15px}.technique h3{font-size:17px}.technique p{font-size:14px}.cost{display:block;margin:8px 0 0!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Арсенал Виви</h1>
+<p class="subtitle">Техники по рангам · поиск и фильтрация</p>
+<div class="sticker-strip" aria-label="Символы Виви"><span class="sticker sticker-crown">♛ Королевская кровь</span><span class="sticker sticker-duck">🦆 Кару на связи!</span><span class="sticker sticker-peacock">🦚 Павлиньи резаки</span></div>
+</header>
+<main>
+<section class="controls" aria-label="Фильтры">
+<input id="search" type="search" placeholder="Поиск по названию или описанию…" autocomplete="off" aria-label="Поиск техник">
+<select id="rankSelect" aria-label="Фильтр по рангу">
+<option value="all">Все ранги</option><option value="D">Ранг D</option><option value="C">Ранг C</option><option value="B">Ранг B</option><option value="A">Ранг A</option>
+</select>
+<div class="count" id="count" aria-live="polite">19 техник</div>
+</section>
+<div id="catalog">
+<section class="rank-group" data-group="D"><h2 class="rank" data-rank="D">Ранг D <span style="font:12px system-ui,sans-serif;color:#7a8492;margin-left:2px">(1–25)</span></h2>
+<article class="technique" data-rank="D"><h3>1. Гипно-лезвия</h3><p>Вы бросаете павлиньи резаки, закреплённые на прочных нитях и покрытые гипнотическим ароматом. При попадании в поле зрения противника отражение лезвий может вызвать лёгкое головокружение. Более сильный эффект возникает при вдыхании аромата. На вас самих аромат не действует.</p><p class="req"><b>Требования:</b> павлиньи резаки, прочные нити, гипнотический аромат.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="D"><h3>2. Сон Манделы</h3><p>Вы совершаете пальцами характерное движение перед лицом противника. Если тот внимательно следит за вашими пальцами, его зрение на короткое время дезориентируется. Эффект длится всего несколько секунд и не погружает цель в сон.</p><p class="req"><b>Требования:</b> противник должен видеть ваши движения.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="D"><h3>3. Kujakki Slasher — Павлиньи резаки</h3><p>Вы закрепляете лезвие на нити, привязанной к пальцу, и раскручиваете его, используя нить для управления траекторией. Это позволяет атаковать на небольшом расстоянии и менять направление движения оружия.</p><p class="req"><b>Требования:</b> павлиньи резаки, нити.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+</section>
+<section class="rank-group" data-group="C"><h2 class="rank" data-rank="C">Ранг C <span style="font:12px system-ui,sans-serif;color:#7a8492;margin-left:2px">(25–75)</span></h2>
+<article class="technique" data-rank="C"><h3>4. Танец смерти</h3><p>Вы исполняете танец, используя одежду с круговыми узорами. При продолжительном наблюдении за движениями противник может почувствовать головокружение, дискомфорт и тошноту. Пока внимание противника отвлечено, Кару или союзник может воспользоваться моментом для атаки.</p><p class="req"><b>Требования:</b> специальная одежда с круговыми узорами. Кару или союзник — для дополнительной атаки.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="C"><h3>5. Лезвие защиты</h3><p>Вы раскручиваете павлиньи резаки перед собой, создавая подвижную защиту. Она позволяет отбивать лёгкие предметы и перерезать небольшие снаряды, если те попадают непосредственно в траекторию лезвий. Защита не гарантирует спасения от огнестрельного оружия.</p><p class="req"><b>Требования:</b> павлиньи резаки.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="C"><h3>6. Miwaku no Memai Dance — Танец головокружения</h3><p>Вы исполняете гипнотический танец, используя одежду с круговыми узорами. Противник, который внимательно наблюдает за движениями, постепенно теряет ориентацию и начинает испытывать головокружение.</p><p class="req"><b>Требования:</b> специальная одежда с круговыми узорами, прямая видимость.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="C"><h3>7. Karoo Dash — Рывок Кару</h3><p>Вы запрыгиваете на Кару и приказываете ему резко рвануть вперёд. Рывок позволяет быстро сократить дистанцию, сбить противника с ног или отступить из опасной зоны.</p><p class="req"><b>Требования:</b> Кару.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="C"><h3>8. Павлинья манёвренность</h3><p>Вы передвигаетесь верхом на Кару, одновременно раскручивая павлиньи резаки по обе стороны от себя. Непредсказуемое движение позволяет затруднить противнику определение траектории атаки.</p><p class="req"><b>Требования:</b> Кару, павлиньи резаки.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+</section>
+<section class="rank-group" data-group="B"><h2 class="rank" data-rank="B">Ранг B <span style="font:12px system-ui,sans-serif;color:#7a8492;margin-left:2px">(75–150)</span></h2>
+<article class="technique" data-rank="B"><h3>9. Пассивный гипноз</h3><p>Вы используете одежду с круговыми узорами и плавные движения, чтобы постепенно отвлекать внимание противника. Чем дольше он наблюдает за вами, тем сильнее может становиться его рассеянность и головокружение. Если противник перестаёт смотреть на вас, эффект постепенно ослабевает.</p><p class="req"><b>Требования:</b> специальная одежда с круговыми узорами, непрерывное наблюдение противника.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="B"><h3>10. Ложное отступление</h3><p>Вы начинаете отступать, одновременно раскручивая павлиньи резаки. Когда противник решает преследовать вас, вы резко меняете направление движения и контратакуете.</p><p class="req"><b>Требования:</b> павлиньи резаки, пространство для манёвра.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="B"><h3>11. Павлинья западня</h3><p>Вы размещаете несколько павлиньих резаков вокруг противника, закрепляя их на нитях. После этого натягиваете нити, ограничивая пространство для передвижения цели и создавая опасную зону из вращающихся лезвий.</p><p class="req"><b>Требования:</b> несколько павлиньих резаков, прочные нити.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="B"><h3>12. Kujakki String Slasher — Усиленные павлиньи резаки</h3><p>Вы используете несколько павлиньих резаков на длинных и усиленных нитях. Благодаря этому можете атаковать с большей дистанции, наносить рубящие и колющие удары, а также раскручивать лезвия, меняя направление их движения.</p><p class="req"><b>Требования:</b> несколько павлиньих резаков, усиленные длинные нити.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="B"><h3>13. Kujakki String Slasher: Runback — Возвращающийся удар</h3><p>Вы направляете два павлиньих резака за противника, после чего резко натягиваете нити. Лезвия возвращаются по обратной траектории, атакуя цель с неожиданного направления.</p><p class="req"><b>Требования:</b> два павлиньих резака, нити.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="B"><h3>14. Karoo: Обманный заход</h3><p>Вы отправляете Кару в сторону противника, заставляя его сосредоточиться на приближающейся птице. В последний момент Кару меняет направление, открывая вам возможность для собственной атаки.</p><p class="req"><b>Требования:</b> Кару. Павлиньи резаки — для последующей атаки.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="B"><h3>15. Павлинья погоня</h3><p>Вы преследуете противника верхом на Кару, одновременно атакуя его павлиньими резаками на расстоянии. Это позволяет поддерживать давление на цель, не позволяя ей спокойно оторваться от преследования.</p><p class="req"><b>Требования:</b> Кару, павлиньи резаки.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+</section>
+<section class="rank-group" data-group="A"><h2 class="rank" data-rank="A">Ранг A <span style="font:12px system-ui,sans-serif;color:#7a8492;margin-left:2px">(150–300)</span></h2>
+<article class="technique" data-rank="A"><h3>16. Павлинье зеркало</h3><p>Вы раскручиваете несколько павлиньих резаков на разной высоте и с разной скоростью. Блики и следы движения лезвий затрудняют определение их настоящей траектории, из-за чего противнику сложнее предугадать направление атаки.</p><p class="req"><b>Требования:</b> несколько павлиньих резаков, умение управлять нитями.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="A"><h3>17. Круговая казнь</h3><p>Вы раскручиваете несколько павлиньих резаков вокруг себя, постепенно расширяя радиус вращения. В результате вокруг вас образуется опасная зона, в которую противнику рискованно входить.</p><p class="req"><b>Требования:</b> несколько павлиньих резаков, свободное пространство.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="A"><h3>18. Последний танец</h3><p>Вы сочетаете гипнотический танец с атакой павлиньими резаками. Пока противник следит за вашими движениями и отвлекается на круговые узоры одежды, вы направляете лезвия с неожиданной стороны.</p><p class="req"><b>Требования:</b> специальная одежда с круговыми узорами, павлиньи резаки.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+<article class="technique" data-rank="A"><h3>19. Королевская охота</h3><p>Вы координируете действия с Кару: он оказывает давление на противника и вынуждает его менять позицию, а вы перекрываете возможные пути отхода павлиньими резаками. Противнику приходится одновременно учитывать две угрозы.</p><p class="req"><b>Требования:</b> Кару, павлиньи резаки.</p><p class="cost"><b>Затраты выносливости:</b> ____________________</p><p class="cost"><b>Затраты времени:</b> ____________________</p></article>
+</section>
+</div>
+</main>
+<script>
+(function () {
+  'use strict';
+  const search = document.getElementById('search');
+  const rankSelect = document.getElementById('rankSelect');
+  const cards = Array.from(document.querySelectorAll('.technique'));
+  const groups = Array.from(document.querySelectorAll('.rank-group'));
+  const count = document.getElementById('count');
+
+  function applyFilters() {
+    const term = search.value.trim().toLocaleLowerCase('ru');
+    const selectedRank = rankSelect.value;
+    let shown = 0;
+    cards.forEach(card => {
+      const rankMatches = selectedRank === 'all' || card.dataset.rank === selectedRank;
+      const textMatches = !term || card.textContent.toLocaleLowerCase('ru').includes(term);
+      card.hidden = !(rankMatches && textMatches);
+      if (!card.hidden) shown++;
+    });
+    groups.forEach(group => {
+      group.hidden = !group.querySelector('.technique:not([hidden])');
+    });
+    count.textContent = shown + ' из ' + cards.length + ' техник';
+  }
+  search.addEventListener('input', applyFilters);
+  rankSelect.addEventListener('change', applyFilters);
+  applyFilters();
+})();
+</script>
+</body>
+</html>
